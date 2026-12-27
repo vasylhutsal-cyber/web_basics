@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Василь Гуцал — Портфоліо проєкту</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#top" class="logo">VH<span>.dev</span></a>
+
+      <nav class="nav" id="navMenu">
+        <a href="#features">Можливості</a>
+        <a href="#projects">Роботи</a>
+        <a href="#faq">Питання</a>
+        <a href="#contact">Контакти</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="themeToggle" class="icon-btn" title="Змінити тему">🌙</button>
+        <button id="burgerBtn" class="burger" aria-label="Меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-content">
+        <p class="badge">Лабораторна робота №10 • HTML, CSS, JS</p>
+        <h1>Створюю сучасні та адаптивні <span>веб-сторінки</span></h1>
+        <p class="hero-text">
+          Навчальний проєкт студента І курсу спеціальності «Інженерія програмного забезпечення» (УжНУ).
+          Зручний інтерфейс, адаптивність під смартфони та інтерактивність на чистому JavaScript.
+        </p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary">Переглянути роботи</a>
+          <a href="#contact" class="btn btn-outline">Зв'язатися</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <h2 class="section-title">Що використано в проєкті</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>HTML5</h3>
+            <p>Семантична розмітка, зрозуміла структура секцій та коректна форма зворотного зв'язку.</p>
+          </div>
+          <div class="card">
+            <h3>CSS3 & Responsive</h3>
+            <p>Flexbox, CSS Grid, CSS-змінні для темної теми та медіа-запити для мобільних екранів.</p>
+          </div>
+          <div class="card">
+            <h3>JavaScript</h3>
+            <p>Події через <code>addEventListener</code>: перемикач теми, мобільне меню, акордеон і валідація форми.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Попередні лабораторні роботи</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Lab 7 — CSS Картки</h3>
+            <p>Блочна модель, відносне та абсолютне позиціонування, сітка карток у рядок і адаптивність.</p>
+          </div>
+          <div class="card">
+            <h3>Lab 8 — JS Основи</h3>
+            <p>Типи даних, hoisting, оператори, XOR-шифрування та алгоритми роботи з масивами.</p>
+          </div>
+          <div class="card">
+            <h3>Lab 9 — JS ООП</h3>
+            <p>Цикли, замикання, колбеки, ES6 класи, прототипне наслідування та <code>toString()</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container">
+        <h2 class="section-title">Часті запитання</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question">Чи адаптований сайт під мобільні пристрої? <span>+</span></button>
+            <div class="faq-answer">
+              <p>Так, через <code>@media (max-width: 768px)</code> картки стають в одну колонку, а меню ховається у зручний бургер.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">Який JavaScript тут використовується? <span>+</span></button>
+            <div class="faq-answer">
+              <p>Чистий JS без сторонніх бібліотек — усі дії прив'язані за допомогою <code>element.addEventListener(...)</code>.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">Як працює темна тема? <span>+</span></button>
+            <div class="faq-answer">
+              <p>При натисканні на кнопку в шапці додається клас <code>dark</code> на <code>body</code>, що змінює значення CSS-змінних.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Зворотний зв'язок</h2>
+        <form id="contactForm" class="contact-form">
+          <input type="text" id="userName" placeholder="Ваше ім'я" required>
+          <input type="email" id="userEmail" placeholder="Ваш email" required>
+          <textarea id="userMessage" rows="4" placeholder="Ваше повідомлення" required></textarea>
+          <button type="submit" class="btn btn-primary">Надіслати</button>
+          <p id="formStatus" class="form-status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Василь Гуцал • Лабораторна робота №10 (УжНУ)</p>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Перемикач темної/світлої теми
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      themeToggle.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+    });
+
+    // 2. Мобільне бургер-меню
+    const burgerBtn = document.getElementById("burgerBtn");
+    const navMenu = document.getElementById("navMenu");
+    burgerBtn.addEventListener("click", () => {
+      navMenu.classList.toggle("open");
+    });
+
+    navMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navMenu.classList.remove("open");
+      });
+    });
+
+    // 3. FAQ-акордеон
+    document.querySelectorAll(".faq-question").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = btn.parentElement;
+        const isActive = item.classList.toggle("active");
+        btn.querySelector("span").textContent = isActive ? "−" : "+";
+      });
+    });
+
+    // 4. Обробка форми зворотного зв'язку
+    const contactForm = document.getElementById("contactForm");
+    const formStatus = document.getElementById("formStatus");
+    contactForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = document.getElementById("userName").value.trim();
+      formStatus.textContent = `Дякуємо, ${name}! Ваше повідомлення успішно надіслано.`;
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
